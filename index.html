@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b4777">
+    <meta
+      name="description"
+      content="Jogo de memória de cores inspirado no Simon Says, com visual Aero Glass e controles acessíveis."
+    >
+    <title>Memória Aero Glass - Jogo de memória de cores</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/game.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+    <div class="desktop-shell">
+      <header class="window-topbar" aria-label="Identificação do aplicativo">
+        <img
+          class="windows-wordmark"
+          src="assets/windows-7-logo.png"
+          alt="Logotipo do Windows 7"
+          width="52"
+          height="50"
+          decoding="async"
+        >
+        <span class="window-caption">Memória Aero Glass</span>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <section class="game-window" aria-labelledby="page-title">
+          <div class="window-toolbar" aria-hidden="true">
+            <span class="window-light"></span>
+            <span class="window-toolbar-label">CENTRAL DE JOGOS</span>
+            <span class="window-toolbar-line"></span>
+          </div>
+
+          <div class="game-content">
+            <header class="game-heading">
+              <p class="eyebrow">SIMON SAYS · EDIÇÃO AERO</p>
+              <h1 id="page-title">Memória de Cores</h1>
+              <p id="game-instructions" class="instructions">
+                Observe a sequência apresentada pelo computador e repita a mesma ordem
+                usando os quatro botões. A cada rodada, uma cor é acrescentada.
+              </p>
+            </header>
+
+            <dl class="scoreboard" aria-label="Placar da partida">
+              <div class="score-card">
+                <dt>Pontuação</dt>
+                <dd><output id="score-output">0</output></dd>
+              </div>
+              <div class="score-card">
+                <dt>Rodada</dt>
+                <dd><output id="level-output">0 de 10</output></dd>
+              </div>
+            </dl>
+
+            <p id="game-status" class="game-status" aria-live="off">
+              Pressione “Iniciar partida” para começar. As cores serão apresentadas uma de cada vez.
+            </p>
+            <p
+              id="game-announcement"
+              class="visually-hidden"
+              role="status"
+              aria-atomic="true"
+            ></p>
+
+            <fieldset class="color-fieldset">
+              <legend>Painel de cores</legend>
+              <div class="color-grid">
+                <button class="color-button color-green" type="button" data-color="green" disabled>
+                  <span>Verde</span>
+                </button>
+                <button class="color-button color-red" type="button" data-color="red" disabled>
+                  <span>Vermelho</span>
+                </button>
+                <button class="color-button color-yellow" type="button" data-color="yellow" disabled>
+                  <span>Amarelo</span>
+                </button>
+                <button class="color-button color-blue" type="button" data-color="blue" disabled>
+                  <span>Azul</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="action-area">
+              <button id="start-button" class="start-button" type="button">
+                Iniciar partida
+              </button>
+              <p class="keyboard-hint">
+                Acesse os controles com Tab e use Enter ou Espaço para ativá-los.
+              </p>
+              <fieldset class="audio-panel">
+                <legend>Sons do jogo</legend>
+                <p class="sound-description">
+                  Quatro sons do pacote do Windows 7 enviado por você estão nos botões de cores. O som de
+                  inicialização permanece separado; você também pode personalizar os sons com arquivos WAV locais.
+                </p>
+
+                <details class="color-audio-settings">
+                  <summary>Personalizar os sons das cores</summary>
+                  <div class="color-audio-grid">
+                    <div class="color-audio-choice">
+                      <span class="audio-choice-name">Verde</span>
+                      <button
+                        class="audio-file-button"
+                        type="button"
+                        data-select-color="green"
+                        aria-label="Escolher outro som para Verde"
+                      >
+                        Escolher WAV
+                      </button>
+                      <input
+                        hidden
+                        type="file"
+                        accept=".wav,.wave,audio/wav,audio/x-wav"
+                        data-color-audio="green"
+                        tabindex="-1"
+                      >
+                      <span id="color-audio-name-green" class="selected-file-name">Nenhum som selecionado</span>
+                    </div>
+                    <div class="color-audio-choice">
+                      <span class="audio-choice-name">Vermelho</span>
+                      <button
+                        class="audio-file-button"
+                        type="button"
+                        data-select-color="red"
+                        aria-label="Escolher outro som para Vermelho"
+                      >
+                        Escolher WAV
+                      </button>
+                      <input
+                        hidden
+                        type="file"
+                        accept=".wav,.wave,audio/wav,audio/x-wav"
+                        data-color-audio="red"
+                        tabindex="-1"
+                      >
+                      <span id="color-audio-name-red" class="selected-file-name">Nenhum som selecionado</span>
+                    </div>
+                    <div class="color-audio-choice">
+                      <span class="audio-choice-name">Amarelo</span>
+                      <button
+                        class="audio-file-button"
+                        type="button"
+                        data-select-color="yellow"
+                        aria-label="Escolher outro som para Amarelo"
+                      >
+                        Escolher WAV
+                      </button>
+                      <input
+                        hidden
+                        type="file"
+                        accept=".wav,.wave,audio/wav,audio/x-wav"
+                        data-color-audio="yellow"
+                        tabindex="-1"
+                      >
+                      <span id="color-audio-name-yellow" class="selected-file-name">Nenhum som selecionado</span>
+                    </div>
+                    <div class="color-audio-choice">
+                      <span class="audio-choice-name">Azul</span>
+                      <button
+                        class="audio-file-button"
+                        type="button"
+                        data-select-color="blue"
+                        aria-label="Escolher outro som para Azul"
+                      >
+                        Escolher WAV
+                      </button>
+                      <input
+                        hidden
+                        type="file"
+                        accept=".wav,.wave,audio/wav,audio/x-wav"
+                        data-color-audio="blue"
+                        tabindex="-1"
+                      >
+                      <span id="color-audio-name-blue" class="selected-file-name">Nenhum som selecionado</span>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="startup-audio-controls">
+                  <button id="startup-select-button" class="audio-file-button" type="button">
+                    Escolher outro som de inicialização
+                  </button>
+                  <input
+                    hidden
+                    id="startup-sound-file"
+                    type="file"
+                    accept=".wav,.wave,audio/wav,audio/x-wav"
+                    tabindex="-1"
+                    aria-describedby="startup-audio-description"
+                  >
+                  <span id="startup-sound-name" class="selected-file-name">Windows 7 Startup sound.wav</span>
+                  <button
+                    id="startup-play-button"
+                    class="sound-toggle"
+                    type="button"
+                    aria-describedby="startup-audio-description audio-status"
+                  >
+                    Ouvir inicialização do Windows 7
+                  </button>
+                </div>
+                <p id="startup-audio-description" class="sound-description">
+                  O arquivo enviado está pronto para ouvir. O áudio personalizado substitui o padrão somente nesta aba.
+                </p>
+              </fieldset>
+              <p id="audio-status" class="audio-status" role="status" aria-atomic="true"></p>
+            </div>
+          </div>
+
+          <footer class="window-statusbar" aria-label="Informações do jogo">
+            <span>10 RODADAS</span>
+            <span>4 SONS DE CORES</span>
+            <span>TECLADO + LEITOR DE TELA</span>
+          </footer>
+        </section>
+
+        <p class="desktop-note">
+          Uma experiência de memória com referências visuais ao Windows 7.
+        </p>
+      </main>
+
+      <footer class="site-footer">
+        <span>Projeto independente para fins educacionais.</span>
+        <span>Logotipo aplicado a partir da imagem fornecida.</span>
+      </footer>
+    </div>
+  </body>
+</html>
