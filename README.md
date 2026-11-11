@@ -25,7 +25,7 @@ Os botões das cores agora usam quatro arquivos WAV extraídos de `2009.Windows.
 - `js/game.js`: estado, sequência aleatória, temporizadores, validação e mensagens.
 - `assets/windows-7-logo.png`: imagem de logotipo fornecida para este projeto, com o fundo quadriculado removido.
 - `assets/windows-7-startup.wav`: áudio de inicialização enviado pelo usuário.
-- `assets/audio/`: quatro sons de cores extraídos do ZIP fornecido pelo usuário.
+- `assets/audio/`: quatro sons de cores extraídos do ZIP dos sons do Windows 7.
 - `docs/roteiro-de-testes.md`: roteiro de validação manual.
 
 ## Acessibilidade e validação
