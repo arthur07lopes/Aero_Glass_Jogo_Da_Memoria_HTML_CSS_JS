@@ -28,43 +28,20 @@ body {
   margin: 0;
   overflow-x: hidden;
   font-size: 15px;
-  background:
-    radial-gradient(ellipse at 18% 30%, rgba(111, 221, 255, 0.62), transparent 34%),
-    radial-gradient(ellipse at 82% 80%, rgba(28, 149, 206, 0.42), transparent 38%),
-    linear-gradient(135deg, #06315f 0%, #0b6293 48%, #052b55 100%);
+  background: linear-gradient(145deg, #0b4777 0%, #1679a8 52%, #06315f 100%);
 }
 
 body::before {
   position: fixed;
   z-index: 0;
   inset: 0;
-  background:
-    linear-gradient(
-      125deg,
-      transparent 48%,
-      rgba(255, 255, 255, 0.12) 48.2%,
-      transparent 48.7%
-    ),
-    linear-gradient(
-      155deg,
-      transparent 67%,
-      rgba(255, 255, 255, 0.1) 67.2%,
-      transparent 67.7%
-    );
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 42%);
   content: "";
   pointer-events: none;
 }
 
 body::after {
-  position: fixed;
-  z-index: 0;
-  inset: -35%;
-  background:
-    radial-gradient(ellipse at 28% 42%, rgba(120, 225, 255, 0.2), transparent 25%),
-    radial-gradient(ellipse at 75% 63%, rgba(52, 161, 225, 0.16), transparent 30%);
-  content: "";
-  pointer-events: none;
-  animation: ambient-drift 24s ease-in-out infinite alternate;
+  display: none;
 }
 
 button,
@@ -88,7 +65,6 @@ a:focus-visible {
 
 .window-topbar {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -105,19 +81,7 @@ a:focus-visible {
 }
 
 .window-topbar::after {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 22%,
-    rgba(255, 255, 255, 0.34) 48%,
-    transparent 68%
-  );
-  content: "";
-  pointer-events: none;
-  transform: translateX(-110%);
-  animation: glass-sheen 12s ease-in-out 1s infinite;
+  display: none;
 }
 
 .window-topbar > * {
@@ -153,13 +117,8 @@ a:focus-visible {
   overflow: hidden;
   border: 1px solid var(--glass-border);
   border-radius: 4px 4px 12px 12px;
-  background: rgba(218, 241, 252, 0.58);
-  box-shadow:
-    0 24px 60px rgba(0, 20, 45, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  animation: window-open 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  background: #eaf6fc;
+  box-shadow: 0 12px 28px rgba(0, 20, 45, 0.24);
 }
 
 .window-toolbar {
@@ -254,10 +213,7 @@ h1 {
 }
 
 .score-card:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 7px 16px rgba(32, 87, 122, 0.13);
+  border-color: rgba(35, 111, 153, 0.55);
 }
 
 .score-card dt {
@@ -343,19 +299,7 @@ h1 {
     filter 160ms ease,
     transform 160ms ease,
     box-shadow 160ms ease;
-  animation: button-appear 420ms ease both;
-}
-
-.color-button:nth-child(2) {
-  animation-delay: 70ms;
-}
-
-.color-button:nth-child(3) {
-  animation-delay: 140ms;
-}
-
-.color-button:nth-child(4) {
-  animation-delay: 210ms;
+  animation: none;
 }
 
 .color-button:enabled:hover {
@@ -395,13 +339,10 @@ h1 {
 }
 
 .color-button.is-lit {
-  filter: brightness(1.38) saturate(1.08);
-  transform: scale(1.025);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 0 0 4px rgba(255, 255, 255, 0.76),
-    0 0 28px rgba(255, 255, 255, 0.88),
-    0 8px 20px rgba(12, 45, 70, 0.28);
+  filter: brightness(1.22);
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #12324d;
 }
 
 .action-area {
@@ -856,51 +797,5 @@ h1 {
     border: 2px solid ButtonText;
     background: ButtonFace;
     color: ButtonText;
-  }
-}
-
-@keyframes ambient-drift {
-  from {
-    transform: translate3d(-2%, -1%, 0) scale(1);
-  }
-
-  to {
-    transform: translate3d(2%, 1%, 0) scale(1.06);
-  }
-}
-
-@keyframes glass-sheen {
-  0%,
-  18% {
-    transform: translateX(-110%);
-  }
-
-  48%,
-  100% {
-    transform: translateX(110%);
-  }
-}
-
-@keyframes window-open {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.99);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes button-appear {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
