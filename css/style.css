@@ -28,7 +28,12 @@ body {
   margin: 0;
   overflow-x: hidden;
   font-size: 15px;
-  background: linear-gradient(145deg, #0b4777 0%, #1679a8 52%, #06315f 100%);
+  background-color: #0b4777;
+  background-image: url("../assets/frutiger-aero-wallpaper.png");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 body::before {
