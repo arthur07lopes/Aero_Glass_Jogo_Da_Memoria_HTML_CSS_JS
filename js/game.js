@@ -8,6 +8,7 @@ const COLOR_NAMES = {
 };
 
 const MAX_ROUNDS = 10;
+const REPEATED_PATTERN_SIZES = [2, 3];
 const FIRST_FLASH_DELAY = 950;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FLASH_DURATION = prefersReducedMotion ? 900 : 620;
@@ -68,9 +69,55 @@ function setColorButtonsEnabled(enabled) {
   });
 }
 
+function hasRepeatedPattern(candidateColor) {
+  const sequenceWithCandidate = [...game.sequence, candidateColor];
+
+  return REPEATED_PATTERN_SIZES.some((patternSize) => {
+    if (sequenceWithCandidate.length < patternSize * 2) {
+      return false;
+    }
+
+    const currentPattern = sequenceWithCandidate
+      .slice(-patternSize)
+      .join(",");
+
+    for (
+      let startIndex = 0;
+      startIndex <= sequenceWithCandidate.length - patternSize - 1;
+      startIndex += 1
+    ) {
+      const previousPattern = sequenceWithCandidate
+        .slice(startIndex, startIndex + patternSize)
+        .join(",");
+
+      if (previousPattern === currentPattern) {
+        return true;
+      }
+    }
+
+    return false;
+  });
+}
+
 function chooseRandomColor() {
-  const randomIndex = Math.floor(Math.random() * colorButtons.length);
-  return colorButtons[randomIndex].dataset.color;
+  const availableColors = colorButtons.map((button) => button.dataset.color);
+  const previousColor = game.sequence[game.sequence.length - 1];
+  const candidates = availableColors.filter((color) => {
+    return color !== previousColor && !hasRepeatedPattern(color);
+  });
+  const fallbackCandidates = availableColors.filter(
+    (color) => color !== previousColor,
+  );
+  let colorPool = candidates;
+
+  if (colorPool.length === 0) {
+    colorPool = fallbackCandidates.length > 0
+      ? fallbackCandidates
+      : availableColors;
+  }
+  const randomIndex = Math.floor(Math.random() * colorPool.length);
+
+  return colorPool[randomIndex];
 }
 
 function findColorButton(color) {
